@@ -1,0 +1,1783 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Word Challenge | Classes 5–8</title>
+
+<style>
+:root {
+    --primary: #5b55db;
+    --primary-dark: #4640b8;
+    --green: #538d4e;
+    --yellow: #b59f3b;
+    --gray: #787c7e;
+    --ink: #20243a;
+    --muted: #687086;
+    --surface: #ffffff;
+    --background: #f3f5ff;
+    --border: #e1e5f0;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--ink);
+    background: var(--background);
+}
+
+button, input, select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid #aaa7ff;
+    outline-offset: 2px;
+}
+
+header {
+    background: linear-gradient(120deg, #5148cf, #8b5cf6);
+    color: white;
+    padding: 25px 16px;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0 0 8px;
+    font-size: clamp(25px, 5vw, 38px);
+}
+
+header p {
+    margin: 0;
+    opacity: .9;
+}
+
+.container {
+    max-width: 1050px;
+    padding: 20px;
+    margin: auto;
+}
+
+.panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 18px;
+    box-shadow: 0 4px 15px #20243a08;
+}
+
+.settings {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.field label {
+    display: block;
+    font-weight: bold;
+    font-size: 14px;
+    margin-bottom: 7px;
+}
+
+.field select,
+.field input {
+    width: 100%;
+    min-width: 0;
+    padding: 11px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: white;
+    color: var(--ink);
+}
+
+.mode-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 17px;
+}
+
+.btn {
+    border: none;
+    border-radius: 9px;
+    padding: 12px 16px;
+    font-weight: bold;
+    transition: .15s;
+}
+
+.btn:hover {
+    filter: brightness(.95);
+}
+
+.btn:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: white;
+}
+
+.btn-secondary {
+    background: #eeedff;
+    color: #4038a8;
+}
+
+.btn-light {
+    background: #f0f2f8;
+    color: var(--ink);
+}
+
+.btn-green {
+    background: #e2f5e4;
+    color: #27632c;
+}
+
+.mode-btn.active {
+    background: var(--primary);
+    color: white;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.stat {
+    background: #f7f7ff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    text-align: center;
+    padding: 13px 5px;
+}
+
+.stat span {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 7px;
+}
+
+.stat strong {
+    font-size: clamp(17px, 3vw, 24px);
+}
+
+.game-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.game-heading h2 {
+    margin: 0;
+}
+
+.badge {
+    background: #eeedff;
+    color: #4038a8;
+    border-radius: 20px;
+    padding: 7px 11px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.description {
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+#message {
+    min-height: 25px;
+    text-align: center;
+    font-weight: bold;
+    margin: 16px 0;
+}
+
+#message.error {
+    color: #c53030;
+}
+
+#message.success {
+    color: #27753b;
+}
+
+#message.info {
+    color: var(--primary-dark);
+}
+
+.word-board {
+    display: grid;
+    gap: 6px;
+    justify-content: center;
+    margin: 20px auto;
+}
+
+.word-row {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+}
+
+.tile {
+    width: clamp(38px, 8vw, 54px);
+    height: clamp(38px, 8vw, 54px);
+    border: 2px solid #d5d9e4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(18px, 4vw, 25px);
+    font-weight: bold;
+    text-transform: uppercase;
+    border-radius: 5px;
+}
+
+.tile.filled {
+    border-color: #858ba0;
+}
+
+.tile.correct {
+    background: var(--green);
+    color: white;
+    border-color: var(--green);
+}
+
+.tile.present {
+    background: var(--yellow);
+    color: white;
+    border-color: var(--yellow);
+}
+
+.tile.absent {
+    background: var(--gray);
+    color: white;
+    border-color: var(--gray);
+}
+
+.keyboard {
+    max-width: 500px;
+    margin: 18px auto;
+    display: grid;
+    gap: 7px;
+}
+
+.key-row {
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+}
+
+.key {
+    min-width: 0;
+    flex: 1;
+    max-width: 43px;
+    padding: 13px 0;
+    border: none;
+    border-radius: 5px;
+    background: #dfe3ee;
+    color: var(--ink);
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.key.wide {
+    flex: 1.6;
+    max-width: 72px;
+    font-size: 11px;
+}
+
+.key.correct {
+    background: var(--green);
+    color: white;
+}
+
+.key.present {
+    background: var(--yellow);
+    color: white;
+}
+
+.key.absent {
+    background: var(--gray);
+    color: white;
+}
+
+.guess-form {
+    display: flex;
+    gap: 8px;
+    max-width: 500px;
+    margin: 12px auto;
+}
+
+.guess-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    text-transform: uppercase;
+}
+
+.clue-box {
+    text-align: center;
+    padding: 22px 10px;
+}
+
+.clue-emoji {
+    font-size: 65px;
+    margin: 10px;
+}
+
+.hint-card {
+    background: #f4f3ff;
+    border-radius: 12px;
+    padding: 17px;
+    margin: 15px 0;
+    line-height: 1.7;
+}
+
+.hint-card strong {
+    color: var(--primary-dark);
+}
+
+.answer-box {
+    max-width: 450px;
+    display: flex;
+    gap: 8px;
+    margin: 18px auto;
+}
+
+.answer-box input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+}
+
+.result-box {
+    background: #eaf8ec;
+    border: 1px solid #c4e8c8;
+    padding: 16px;
+    border-radius: 12px;
+    margin-top: 15px;
+    line-height: 1.7;
+}
+
+.result-box h3 {
+    margin-top: 0;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.legend {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.legend span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.dot {
+    display: inline-block;
+    width: 13px;
+    height: 13px;
+    border-radius: 3px;
+}
+
+.leaderboard-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.leaderboard-table th,
+.leaderboard-table td {
+    padding: 12px 8px;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+}
+
+.leaderboard-table th {
+    color: var(--muted);
+    background: #fafaff;
+}
+
+.table-scroll {
+    overflow-x: auto;
+}
+
+.footer {
+    text-align: center;
+    color: var(--muted);
+    padding: 5px 15px 30px;
+    font-size: 13px;
+}
+
+@media (max-width: 650px) {
+    .container {
+        padding: 12px;
+    }
+
+    .panel {
+        padding: 15px;
+    }
+
+    .settings {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .guess-form,
+    .answer-box {
+        flex-wrap: wrap;
+    }
+
+    .guess-form button,
+    .answer-box button {
+        width: 100%;
+    }
+}
+
+@media (max-width: 380px) {
+    .settings {
+        grid-template-columns: 1fr;
+    }
+
+    .tile {
+        width: 34px;
+        height: 38px;
+        font-size: 17px;
+    }
+
+    .word-row {
+        gap: 4px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🎯 Word Challenge for Saraswoti Students</h1>
+    <p>Learn words, solve puzzles, and earn points!</p>
+</header>
+
+<main class="container">
+
+    <section class="panel">
+        <h2>⚙️ Game Settings</h2>
+
+        <div class="settings">
+            <div class="field">
+                <label for="studentName">Student name</label>
+                <input id="studentName" maxlength="30"
+                       placeholder="Enter your name">
+            </div>
+
+            <div class="field">
+                <label for="classLevel">Class</label>
+                <select id="classLevel">
+                    <option value="5">Class 5</option>
+                    <option value="6">Class 6</option>
+                    <option value="7">Class 7</option>
+                    <option value="8">Class 8</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="difficulty">Difficulty</label>
+                <select id="difficulty">
+                    <option value="easy">Easy</option>
+                    <option value="medium">Medium</option>
+                    <option value="hard">Hard</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="category">Category</label>
+                <select id="category">
+                    <option value="All">All categories</option>
+                    <option value="English">English vocabulary</option>
+                    <option value="Science">Science</option>
+                    <option value="Computer">Computer</option>
+                    <option value="Animals">Animals</option>
+                    <option value="Nature">Nature</option>
+                    <option value="General">General knowledge</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="duration">Round timer</label>
+                <select id="duration">
+                    <option value="60">1 minute</option>
+                    <option value="120" selected>2 minutes</option>
+                    <option value="180">3 minutes</option>
+                    <option value="0">No limit</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="soundToggle">Sound effects</label>
+                <select id="soundToggle">
+                    <option value="on">On</option>
+                    <option value="off">Off</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="mode-row">
+            <button id="wordleMode" class="btn mode-btn active">
+                🟩 Wordle Mode
+            </button>
+            <button id="clueMode" class="btn mode-btn btn-secondary">
+                💡 Clue Mode
+            </button>
+            <button id="newGame" class="btn btn-light">
+                🔄 New Word
+            </button>
+        </div>
+    </section>
+
+    <section class="panel">
+        <div class="stats">
+            <div class="stat">
+                <span>⭐ SCORE</span>
+                <strong id="score">0</strong>
+            </div>
+            <div class="stat">
+                <span>⏱️ TIME LEFT</span>
+                <strong id="timer">02:00</strong>
+            </div>
+            <div class="stat">
+                <span>📝 ATTEMPTS</span>
+                <strong id="attempts">0</strong>
+            </div>
+            <div class="stat">
+                <span>🏆 SOLVED</span>
+                <strong id="solved">0</strong>
+            </div>
+        </div>
+    </section>
+
+    <section class="panel">
+        <div class="game-heading">
+            <h2 id="gameTitle">🟩 Wordle Mode</h2>
+            <span id="categoryBadge" class="badge">English</span>
+        </div>
+
+        <p id="gameDescription" class="description">
+            Find the hidden five-letter word in six guesses.
+        </p>
+
+        <p id="message" class="info" aria-live="polite">
+            Enter your first guess to begin!
+        </p>
+
+        <div id="wordleArea">
+            <div id="wordBoard" class="word-board"
+                 aria-label="Wordle guess board"></div>
+
+            <div class="legend">
+                <span><i class="dot" style="background:#538d4e"></i> Correct place</span>
+                <span><i class="dot" style="background:#b59f3b"></i> Wrong place</span>
+                <span><i class="dot" style="background:#787c7e"></i> Not in word</span>
+            </div>
+
+            <form id="wordleForm" class="guess-form">
+                <input id="wordleInput" maxlength="12"
+                       autocomplete="off" placeholder="Type your guess"
+                       aria-label="Your word guess">
+                <button class="btn btn-primary" type="submit">
+                    Enter ↵
+                </button>
+            </form>
+
+            <div id="keyboard" class="keyboard"></div>
+        </div>
+
+        <div id="clueArea" class="clue-box hidden">
+            <div id="clueEmoji" class="clue-emoji">🔎</div>
+
+            <div class="hint-card">
+                <strong>💡 Your hint</strong>
+                <p id="clueText">Read the clue carefully.</p>
+                <p id="hintNumber" class="description">Hint 1</p>
+            </div>
+
+            <form id="clueForm" class="answer-box">
+                <input id="clueInput" maxlength="30"
+                       autocomplete="off" placeholder="Guess the word"
+                       aria-label="Your answer">
+                <button class="btn btn-primary" type="submit">
+                    Check
+                </button>
+            </form>
+
+            <button id="moreHint" class="btn btn-secondary">
+                💡 Show Another Hint
+            </button>
+        </div>
+
+        <div id="resultBox" class="result-box hidden">
+            <h3 id="resultTitle">🎉 Well done!</h3>
+            <p id="resultWord"></p>
+            <p id="resultDefinition"></p>
+            <p id="resultExample"></p>
+            <button id="continueBtn" class="btn btn-primary">
+                Next Word ➜
+            </button>
+        </div>
+    </section>
+
+    <section class="panel">
+        <div class="game-heading">
+            <h2>🏆 Leaderboard</h2>
+            <button id="clearLeaderboard" class="btn btn-light">
+                Clear Scores
+            </button>
+        </div>
+
+        <p class="description">
+            Your top scores are saved in this browser on this device.
+        </p>
+
+        <div class="table-scroll">
+            <table class="leaderboard-table">
+                <thead>
+                    <tr>
+                        <th>Rank</th>
+                        <th>Student</th>
+                        <th>Class</th>
+                        <th>Mode</th>
+                        <th>Score</th>
+                    </tr>
+                </thead>
+                <tbody id="leaderboardBody"></tbody>
+            </table>
+        </div>
+        <p id="leaderboardMessage" class="description"></p>
+    </section>
+
+</main>
+
+<div class="footer">
+    Student Word Challenge · Classes 5–8 · Keep learning every day!
+</div>
+
+<script>
+"use strict";
+
+/* --------------------------------------------------
+   WORD BANK
+   Add more word objects here as students progress.
+-------------------------------------------------- */
+
+const WORDS = [
+    {
+        word: "apple", level: "easy", category: "Nature",
+        emoji: "🍎",
+        hints: [
+            "I am a fruit.",
+            "I can be red, green, or yellow.",
+            "People often say that I keep the doctor away."
+        ],
+        definition: "A round fruit that grows on a tree.",
+        example: "I eat an apple during my lunch break."
+    },
+    {
+        word: "plant", level: "easy", category: "Nature",
+        emoji: "🌱",
+        hints: [
+            "I am a living thing.",
+            "I usually grow in soil.",
+            "I need water, light, and nutrients to grow."
+        ],
+        definition: "A living organism that usually grows using sunlight.",
+        example: "We planted a plant in our school garden."
+    },
+    {
+        word: "tiger", level: "easy", category: "Animals",
+        emoji: "🐅",
+        hints: [
+            "I am a wild animal.",
+            "My body has black stripes.",
+            "I am a large member of the cat family."
+        ],
+        definition: "A large wild cat with an orange coat and black stripes.",
+        example: "The tiger is a powerful wild animal."
+    },
+    {
+        word: "river", level: "easy", category: "Nature",
+        emoji: "🏞️",
+        hints: [
+            "I am a natural feature.",
+            "Water flows through me.",
+            "I flow towards a lake, sea, or another river."
+        ],
+        definition: "A natural stream of water flowing in a channel.",
+        example: "The river flows past our village."
+    },
+    {
+        word: "happy", level: "easy", category: "English",
+        emoji: "😊",
+        hints: [
+            "I describe a feeling.",
+            "I am the opposite of sad.",
+            "You may feel me when you receive good news."
+        ],
+        definition: "Feeling pleasure, joy, or contentment.",
+        example: "The students were happy after the school trip."
+    },
+    {
+        word: "brain", level: "easy", category: "Science",
+        emoji: "🧠",
+        hints: [
+            "I am part of the human body.",
+            "I help you think and remember.",
+            "I am an important organ inside your head."
+        ],
+        definition: "The organ that processes information and controls many body functions.",
+        example: "The brain helps us solve problems."
+    },
+    {
+        word: "mouse", level: "easy", category: "Computer",
+        emoji: "🖱️",
+        hints: [
+            "I can be a small animal or a computer device.",
+            "You can click with me.",
+            "I help you move the pointer on a computer screen."
+        ],
+        definition: "A pointing device used to control a computer cursor.",
+        example: "I used the mouse to select the picture."
+    },
+    {
+        word: "earth", level: "easy", category: "Science",
+        emoji: "🌍",
+        hints: [
+            "I am found in space.",
+            "I travel around the Sun.",
+            "I am the planet where humans live."
+        ],
+        definition: "The third planet from the Sun and our home.",
+        example: "Earth has oceans, land, and an atmosphere."
+    },
+    {
+        word: "water", level: "easy", category: "Science",
+        emoji: "💧",
+        hints: [
+            "All humans need me to live.",
+            "I can be a solid, liquid, or gas.",
+            "My chemical formula is H2O."
+        ],
+        definition: "A chemical substance made from hydrogen and oxygen.",
+        example: "We should drink clean water every day."
+    },
+    {
+        word: "horse", level: "easy", category: "Animals",
+        emoji: "🐎",
+        hints: [
+            "I am a mammal.",
+            "People can ride me.",
+            "I have four legs, a mane, and a tail."
+        ],
+        definition: "A large domesticated mammal often used for riding.",
+        example: "The horse ran across the field."
+    },
+    {
+        word: "solar", level: "medium", category: "Science",
+        emoji: "☀️",
+        hints: [
+            "I am related to a star.",
+            "Solar panels use my energy.",
+            "The word often describes something related to the Sun."
+        ],
+        definition: "Relating to the Sun.",
+        example: "Solar energy can generate electricity."
+    },
+    {
+        word: "orbit", level: "medium", category: "Science",
+        emoji: "🪐",
+        hints: [
+            "I describe a path in space.",
+            "Planets travel along me.",
+            "Earth follows me around the Sun."
+        ],
+        definition: "The path one object follows around another object in space.",
+        example: "Earth completes one orbit around the Sun in about a year."
+    },
+    {
+        word: "pixel", level: "medium", category: "Computer",
+        emoji: "🖥️",
+        hints: [
+            "I am used in digital images.",
+            "Many of me make up a picture on a screen.",
+            "My name comes from the words picture element."
+        ],
+        definition: "The smallest addressable element of a digital image.",
+        example: "Zooming in too much can make an image look pixelated."
+    },
+    {
+        word: "robot", level: "medium", category: "Computer",
+        emoji: "🤖",
+        hints: [
+            "I can be programmed.",
+            "I may use sensors and motors.",
+            "I am a machine that can perform tasks automatically."
+        ],
+        definition: "A machine capable of carrying out tasks automatically.",
+        example: "Students built a robot for the science exhibition."
+    },
+    {
+        word: "logic", level: "medium", category: "Computer",
+        emoji: "🧩",
+        hints: [
+            "I help you reason.",
+            "Programmers use me to solve problems.",
+            "I help people reach conclusions using rules and evidence."
+        ],
+        definition: "Reasoning based on valid principles.",
+        example: "Good logic helps us find errors in a program."
+    },
+    {
+        word: "eagle", level: "medium", category: "Animals",
+        emoji: "🦅",
+        hints: [
+            "I am a bird of prey.",
+            "I have strong eyesight.",
+            "I use my sharp talons to catch prey."
+        ],
+        definition: "A large bird of prey with a strong hooked beak.",
+        example: "An eagle soared high above the mountain."
+    },
+    {
+        word: "force", level: "medium", category: "Science",
+        emoji: "💪",
+        hints: [
+            "I can change an object's motion.",
+            "I can push or pull something.",
+            "I am measured in newtons."
+        ],
+        definition: "A push or pull that can change an object's motion.",
+        example: "A force made the stationary ball start moving."
+    },
+    {
+        word: "adapt", level: "medium", category: "English",
+        emoji: "🦎",
+        hints: [
+            "I am a verb.",
+            "I mean to adjust to a new situation.",
+            "Living things may do this to survive changes."
+        ],
+        definition: "To change or adjust to new conditions.",
+        example: "Animals adapt to their environments."
+    },
+    {
+        word: "debug", level: "hard", category: "Computer",
+        emoji: "🐞",
+        hints: [
+            "Programmers often do me.",
+            "I help identify and fix errors.",
+            "My name starts with 'de' and ends with 'bug'."
+        ],
+        definition: "To find and correct errors in a computer program.",
+        example: "We debugged our Python program before the presentation."
+    },
+    {
+        word: "array", level: "hard", category: "Computer",
+        emoji: "📚",
+        hints: [
+            "I organize data.",
+            "Many programming languages use me.",
+            "I store multiple values in an ordered collection in many languages."
+        ],
+        definition: "An ordered collection of values, often stored under one name.",
+        example: "The program used an array to store the scores."
+    },
+    {
+        word: "binary", level: "hard", category: "Computer",
+        emoji: "🔢",
+        hints: [
+            "I am related to number systems.",
+            "Computers use me at a fundamental level.",
+            "I use only the digits zero and one."
+        ],
+        definition: "A base-two number system using 0 and 1.",
+        example: "The binary number 101 represents five in decimal."
+    },
+    {
+        word: "energy", level: "hard", category: "Science",
+        emoji: "⚡",
+        hints: [
+            "I make changes and activity possible.",
+            "I come in many forms.",
+            "I can be stored or transferred, but total energy is conserved."
+        ],
+        definition: "The capacity to do work or cause change.",
+        example: "Plants capture light energy during photosynthesis."
+    },
+    {
+        word: "atoms", level: "hard", category: "Science",
+        emoji: "⚛️",
+        hints: [
+            "I am part of matter.",
+            "I contain a nucleus and electrons.",
+            "I am a plural word for the basic units of chemical elements."
+        ],
+        definition: "The basic units of chemical elements.",
+        example: "All ordinary matter is made of atoms."
+    },
+    {
+        word: "orbit", level: "hard", category: "General",
+        emoji: "🚀",
+        hints: [
+            "I describe a path.",
+            "Satellites travel along me.",
+            "I am also used as a verb meaning to travel around something."
+        ],
+        definition: "A path around a celestial body or another object.",
+        example: "The satellite entered orbit around Earth."
+    },
+    {
+        word: "brave", level: "medium", category: "English",
+        emoji: "🦁",
+        hints: [
+            "I describe a person.",
+            "I am similar in meaning to courageous.",
+            "I describe someone who faces danger without giving up."
+        ],
+        definition: "Ready to face danger or difficulty with courage.",
+        example: "The brave student spoke in front of the class."
+    },
+    {
+        word: "ocean", level: "easy", category: "Nature",
+        emoji: "🌊",
+        hints: [
+            "I contain salt water.",
+            "I cover a large part of Earth.",
+            "The Pacific is an example of me."
+        ],
+        definition: "A very large body of salt water.",
+        example: "Many different animals live in the ocean."
+    },
+    {
+        word: "zebra", level: "easy", category: "Animals",
+        emoji: "🦓",
+        hints: [
+            "I am a mammal.",
+            "My coat has black and white stripes.",
+            "I am related to horses."
+        ],
+        definition: "An African animal known for its striped coat.",
+        example: "A zebra grazed on the grass."
+    },
+    {
+        word: "light", level: "easy", category: "Science",
+        emoji: "💡",
+        hints: [
+            "You need me to see objects.",
+            "I travels very fast.",
+            "The Sun is a natural source of me."
+        ],
+        definition: "Electromagnetic radiation visible to the human eye.",
+        example: "Light from the Sun brightened the room."
+    },
+    {
+        word: "cloud", level: "medium", category: "Nature",
+        emoji: "☁️",
+        hints: [
+            "I can appear in the sky.",
+            "I form from tiny water droplets or ice crystals.",
+            "Some of me bring rain."
+        ],
+        definition: "A visible collection of tiny water droplets or ice crystals in the atmosphere.",
+        example: "Dark clouds gathered before the rain."
+    },
+    {
+        word: "input", level: "medium", category: "Computer",
+        emoji: "⌨️",
+        hints: [
+            "A computer receives me.",
+            "A keyboard can provide me.",
+            "I am data or instructions supplied to a system."
+        ],
+        definition: "Data or instructions provided to a computer or process.",
+        example: "The program asks the user for input."
+    }
+];
+
+/* --------------------------------------------------
+   GAME STATE
+-------------------------------------------------- */
+
+const $ = id => document.getElementById(id);
+
+let mode = "wordle";
+let currentWord = null;
+let currentGuess = "";
+let row = 0;
+let hintIndex = 0;
+let clueAttempts = 0;
+let score = 0;
+let solved = 0;
+let attempts = 0;
+let gameEnded = false;
+let roundStarted = false;
+let secondsLeft = 120;
+let timerInterval = null;
+let roundDuration = 120;
+let usedWords = new Set();
+let keyStates = {};
+let leaderboard = loadLeaderboard();
+let audioContext = null;
+let lastRoundAwarded = false;
+
+const MAX_ROWS = 6;
+const BOARD_SIZE = 5;
+
+const keyboardRows = [
+    "QWERTYUIOP",
+    "ASDFGHJKL",
+    "ZXCVBNM"
+];
+
+/* --------------------------------------------------
+   UTILITIES
+-------------------------------------------------- */
+
+function loadLeaderboard() {
+    try {
+        const saved = JSON.parse(
+            localStorage.getItem("studentWordLeaderboard") || "[]"
+        );
+        return Array.isArray(saved) ? saved : [];
+    } catch (error) {
+        return [];
+    }
+}
+
+function saveLeaderboard() {
+    try {
+        localStorage.setItem(
+            "studentWordLeaderboard",
+            JSON.stringify(leaderboard)
+        );
+        $("leaderboardMessage").textContent =
+            "Scores saved in this browser.";
+    } catch (error) {
+        $("leaderboardMessage").textContent =
+            "Browser storage is unavailable. Scores may not persist.";
+    }
+}
+
+function normalize(value) {
+    return value.trim().toLowerCase();
+}
+
+function displayTime(seconds) {
+    const m = Math.floor(seconds / 60);
+    const s = seconds % 60;
+    return String(m).padStart(2, "0") + ":" +
+           String(s).padStart(2, "0");
+}
+
+function setMessage(text, type = "info") {
+    $("message").textContent = text;
+    $("message").className = type;
+}
+
+function updateStats() {
+    $("score").textContent = score;
+    $("attempts").textContent = attempts;
+    $("solved").textContent = solved;
+    $("timer").textContent = roundDuration === 0
+        ? "∞"
+        : displayTime(secondsLeft);
+}
+
+function getFilteredWords() {
+    const selectedClass = Number($("classLevel").value);
+    const selectedDifficulty = $("difficulty").value;
+    const selectedCategory = $("category").value;
+
+    // Class level determines the suggested difficulty.
+    // The student can still change difficulty manually.
+    const difficultyRank = { easy: 1, medium: 2, hard: 3 };
+    const classDifficulty = selectedClass <= 5 ? 1 :
+                            selectedClass <= 6 ? 2 : 3;
+
+    const chosenRank = difficultyRank[selectedDifficulty];
+
+    return WORDS.filter(item => {
+        const categoryMatch =
+            selectedCategory === "All" ||
+            item.category === selectedCategory;
+
+        const levelRank = difficultyRank[item.level];
+
+        return categoryMatch && levelRank === chosenRank;
+    });
+}
+
+function chooseWord() {
+    let candidates = getFilteredWords();
+
+    if (!candidates.length) {
+        candidates = WORDS.filter(item =>
+            $("category").value === "All" ||
+            item.category === $("category").value
+        );
+    }
+
+    if (!candidates.length) {
+        candidates = WORDS;
+    }
+
+    let unused = candidates.filter(item =>
+        !usedWords.has(item.word + "|" + item.category)
+    );
+
+    if (!unused.length) {
+        // Start a fresh cycle once all matching words have been used.
+        for (const item of candidates) {
+            usedWords.delete(item.word + "|" + item.category);
+        }
+        unused = candidates;
+    }
+
+    const item = unused[Math.floor(Math.random() * unused.length)];
+    usedWords.add(item.word + "|" + item.category);
+    return item;
+}
+
+/* --------------------------------------------------
+   SOUND EFFECTS
+No external audio files are required.
+-------------------------------------------------- */
+
+function playSound(kind) {
+    if ($("soundToggle").value !== "on") return;
+
+    try {
+        const AudioCtx = window.AudioContext ||
+                         window.webkitAudioContext;
+        if (!AudioCtx) return;
+
+        if (!audioContext) audioContext = new AudioCtx();
+        if (audioContext.state === "suspended") {
+            audioContext.resume();
+        }
+
+        const oscillator = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+
+        const notes = {
+            click: [420, 0.07],
+            wrong: [180, 0.13],
+            correct: [740, 0.20],
+            finish: [540, 0.30]
+        };
+
+        const settings = notes[kind] || notes.click;
+
+        oscillator.type = "sine";
+        oscillator.frequency.value = settings[0];
+        gain.gain.setValueAtTime(0.12, audioContext.currentTime);
+        gain.gain.exponentialRampToValueAtTime(
+            0.001,
+            audioContext.currentTime + settings[1]
+        );
+
+        oscillator.connect(gain);
+        gain.connect(audioContext.destination);
+        oscillator.start();
+        oscillator.stop(audioContext.currentTime + settings[1]);
+    } catch (error) {
+        // The game still works if audio is unavailable.
+    }
+}
+
+/* --------------------------------------------------
+   TIMER
+-------------------------------------------------- */
+
+function stopTimer() {
+    clearInterval(timerInterval);
+    timerInterval = null;
+}
+
+function startTimer() {
+    stopTimer();
+
+    if (roundDuration === 0 || gameEnded) return;
+
+    timerInterval = setInterval(() => {
+        if (gameEnded) {
+            stopTimer();
+            return;
+        }
+
+        secondsLeft--;
+        updateStats();
+
+        if (secondsLeft <= 0) {
+            secondsLeft = 0;
+            updateStats();
+            endRound(false, "⏰ Time is up!");
+        }
+    }, 1000);
+}
+
+/* --------------------------------------------------
+   ROUND START / MODE SWITCHING
+-------------------------------------------------- */
+
+function startRound() {
+    stopTimer();
+
+    currentWord = chooseWord();
+    currentGuess = "";
+    row = 0;
+    hintIndex = 0;
+    clueAttempts = 0;
+    gameEnded = false;
+    roundStarted = false;
+    lastRoundAwarded = false;
+    keyStates = {};
+
+    roundDuration = Number($("duration").value);
+    secondsLeft = roundDuration;
+
+    $("categoryBadge").textContent = currentWord.category;
+    $("resultBox").classList.add("hidden");
+    $("wordleInput").value = "";
+    $("clueInput").value = "";
+    $("wordleInput").disabled = false;
+    $("clueInput").disabled = false;
+
+    $("gameTitle").textContent = mode === "wordle"
+        ? "🟩 Wordle Mode"
+        : "💡 Clue Mode";
+
+    $("gameDescription").textContent = mode === "wordle"
+        ? "Find the hidden five-letter word in six guesses."
+        : "Read the hints and guess the hidden word.";
+
+    $("wordleArea").classList.toggle("hidden", mode !== "wordle");
+    $("clueArea").classList.toggle("hidden", mode !== "clue");
+
+    $("wordleMode").classList.toggle("active", mode === "wordle");
+    $("clueMode").classList.toggle("active", mode === "clue");
+
+    if (mode === "wordle") {
+        $("wordleInput").maxLength = BOARD_SIZE;
+        $("wordleInput").placeholder = "Enter 5 letters";
+        renderBoard();
+        renderKeyboard();
+        setMessage("Enter a five-letter word to begin!");
+    } else {
+        $("clueEmoji").textContent = currentWord.emoji;
+        $("clueText").textContent = currentWord.hints[0];
+        $("hintNumber").textContent =
+            "Hint 1 of " + currentWord.hints.length;
+        $("moreHint").disabled = false;
+        setMessage("Read the clue and make your guess!");
+    }
+
+    updateStats();
+    startTimer();
+}
+
+function switchMode(nextMode) {
+    if (mode === nextMode) return;
+    mode = nextMode;
+    startRound();
+}
+
+/* --------------------------------------------------
+   WORDLE BOARD
+-------------------------------------------------- */
+
+function renderBoard() {
+    const board = $("wordBoard");
+    board.innerHTML = "";
+
+    for (let r = 0; r < MAX_ROWS; r++) {
+        const rowElement = document.createElement("div");
+        rowElement.className = "word-row";
+
+        for (let c = 0; c < BOARD_SIZE; c++) {
+            const tile = document.createElement("div");
+            tile.className = "tile";
+            tile.id = `tile-${r}-${c}`;
+            tile.setAttribute("aria-label",
+                `Row ${r + 1}, letter ${c + 1}`);
+            rowElement.appendChild(tile);
+        }
+
+        board.appendChild(rowElement);
+    }
+}
+
+function renderKeyboard() {
+    const keyboard = $("keyboard");
+    keyboard.innerHTML = "";
+
+    keyboardRows.forEach((letters, index) => {
+        const line = document.createElement("div");
+        line.className = "key-row";
+
+        if (index === 2) {
+            line.appendChild(makeKey("ENTER", "wide", submitWordleGuess));
+        }
+
+        for (const letter of letters) {
+            const button = makeKey(letter, "", () => pressLetter(letter));
+            button.id = "key-" + letter;
+            if (keyStates[letter]) {
+                button.classList.add(keyStates[letter]);
+            }
+            line.appendChild(button);
+        }
+
+        if (index === 2) {
+            line.appendChild(makeKey("⌫", "wide", deleteLetter));
+        }
+
+        keyboard.appendChild(line);
+    });
+}
+
+function makeKey(label, extraClass, action) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "key " + extraClass;
+    button.textContent = label;
+    button.addEventListener("click", action);
+    return button;
+}
+
+function pressLetter(letter) {
+    if (gameEnded || mode !== "wordle") return;
+
+    if (currentGuess.length < BOARD_SIZE) {
+        currentGuess += letter.toLowerCase();
+        updateCurrentRow();
+        playSound("click");
+    }
+}
+
+function deleteLetter() {
+    if (gameEnded || mode !== "wordle") return;
+
+    currentGuess = currentGuess.slice(0, -1);
+    updateCurrentRow();
+}
+
+function updateCurrentRow() {
+    for (let c = 0; c < BOARD_SIZE; c++) {
+        const tile = $(`tile-${row}-${c}`);
+        tile.textContent = currentGuess[c] || "";
+        tile.className = "tile" + (currentGuess[c] ? " filled" : "");
+    }
+}
+
+/* --------------------------------------------------
+   ACCURATE WORDLE LETTER FEEDBACK
+
+   Pass 1: mark exact-position matches.
+   Pass 2: count only the remaining unmatched target
+   letters. This prevents duplicate letters from
+   being marked yellow more times than they occur.
+-------------------------------------------------- */
+
+function evaluateGuess(guess, answer) {
+    const result = Array(BOARD_SIZE).fill("absent");
+    const remaining = {};
+
+    // First pass: exact matches.
+    for (let i = 0; i < BOARD_SIZE; i++) {
+        if (guess[i] === answer[i]) {
+            result[i] = "correct";
+        } else {
+            remaining[answer[i]] = (remaining[answer[i]] || 0) + 1;
+        }
+    }
+
+    // Second pass: present but misplaced letters.
+    for (let i = 0; i < BOARD_SIZE; i++) {
+        if (result[i] === "correct") continue;
+
+        const letter = guess[i];
+
+        if (remaining[letter] > 0) {
+            result[i] = "present";
+            remaining[letter]--;
+        }
+    }
+
+    return result;
+}
+
+function updateKeyboard(guess, feedback) {
+    const priority = {
+        absent: 1,
+        present: 2,
+        correct: 3
+    };
+
+    for (let i = 0; i < guess.length; i++) {
+        const letter = guess[i].toUpperCase();
+        const status = feedback[i];
+        const oldStatus = keyStates[letter];
+
+        if (!oldStatus || priority[status] > priority[oldStatus]) {
+            keyStates[letter] = status;
+        }
+    }
+
+    renderKeyboard();
+}
+
+function submitWordleGuess(event) {
+    if (event) event.preventDefault();
+
+    if (gameEnded || mode !== "wordle") return;
+
+    const guess = normalize($("wordleInput").value || currentGuess);
+
+    if (!/^[a-z]{5}$/.test(guess)) {
+        setMessage("Please enter exactly five English letters.", "error");
+        return;
+    }
+
+    roundStarted = true;
+    attempts++;
+
+    const feedback = evaluateGuess(guess, currentWord.word);
+
+    for (let i = 0; i < BOARD_SIZE; i++) {
+        const tile = $(`tile-${row}-${i}`);
+        tile.textContent = guess[i].toUpperCase();
+        tile.className = "tile " + feedback[i];
+    }
+
+    updateKeyboard(guess, feedback);
+    currentGuess = "";
+    $("wordleInput").value = "";
+    updateStats();
+
+    if (guess === currentWord.word) {
+        const points = Math.max(10, 70 - row * 10);
+        score += points;
+        solved++;
+        updateStats();
+
+        playSound("correct");
+        endRound(true, `🎉 Correct! You earned ${points} points.`);
+        return;
+    }
+
+    row++;
+
+    if (row >= MAX_ROWS) {
+        playSound("wrong");
+        endRound(false, "Out of guesses! The word was " +
+            currentWord.word.toUpperCase() + ".");
+        return;
+    }
+
+    playSound("wrong");
+    setMessage("Not yet! Use the tile colors to help your next guess.");
+    currentGuess = "";
+    $("wordleInput").focus();
+}
+
+/* --------------------------------------------------
+   CLUE MODE
+-------------------------------------------------- */
+
+function submitClueGuess(event) {
+    event.preventDefault();
+
+    if (gameEnded || mode !== "clue") return;
+
+    const guess = normalize($("clueInput").value);
+
+    if (!guess) {
+        setMessage("Please type your answer first.", "error");
+        return;
+    }
+
+    roundStarted = true;
+    attempts++;
+    clueAttempts++;
+
+    $("clueInput").value = "";
+    updateStats();
+
+    if (guess === currentWord.word) {
+        const points = Math.max(
+            5,
+            30 - (hintIndex * 5) - ((clueAttempts - 1) * 3)
+        );
+
+        score += points;
+        solved++;
+        updateStats();
+
+        playSound("correct");
+        endRound(true, `🎉 Correct! You earned ${points} points.`);
+    } else {
+        playSound("wrong");
+        setMessage("Not quite. Try again or reveal another hint.", "error");
+    }
+}
+
+function showMoreHint() {
+    if (gameEnded || mode !== "clue") return;
+
+    if (hintIndex < currentWord.hints.length - 1) {
+        hintIndex++;
+        $("clueText").textContent = currentWord.hints[hintIndex];
+        $("hintNumber").textContent =
+            "Hint " + (hintIndex + 1) +
+            " of " + currentWord.hints.length;
+
+        setMessage("Here is another hint. Give it another try!");
+        playSound("click");
+    } else {
+        setMessage("That is the final hint. You can do it!");
+    }
+}
+
+/* --------------------------------------------------
+   ROUND END AND LEADERBOARD
+-------------------------------------------------- */
+
+function endRound(won, message) {
+    if (gameEnded) return;
+
+    gameEnded = true;
+    stopTimer();
+
+    $("wordleInput").disabled = true;
+    $("clueInput").disabled = true;
+    $("moreHint").disabled = true;
+
+    setMessage(message, won ? "success" : "error");
+
+    $("resultTitle").textContent = won
+        ? "🎉 Excellent work!"
+        : "📘 Keep practising!";
+
+    $("resultWord").textContent =
+        "Word: " + currentWord.word.toUpperCase();
+
+    $("resultDefinition").textContent =
+        "Meaning: " + currentWord.definition;
+
+    $("resultExample").textContent =
+        "Example: " + currentWord.example;
+
+    $("resultBox").classList.remove("hidden");
+
+    playSound(won ? "finish" : "wrong");
+
+    if (!lastRoundAwarded) {
+        lastRoundAwarded = true;
+        recordScore();
+    }
+}
+
+function recordScore() {
+    const name = $("studentName").value.trim() || "Student";
+    const studentClass = $("classLevel").value;
+
+    leaderboard.push({
+        name: name.slice(0, 30),
+        classLevel: studentClass,
+        mode: mode === "wordle" ? "Wordle" : "Clue",
+        score: score,
+        solved: solved,
+        date: new Date().toISOString()
+    });
+
+    leaderboard.sort((a, b) =>
+        b.score - a.score ||
+        b.solved - a.solved ||
+        a.name.localeCompare(b.name)
+    );
+
+    leaderboard = leaderboard.slice(0, 20);
+
+    saveLeaderboard();
+    renderLeaderboard();
+}
+
+function renderLeaderboard() {
+    const body = $("leaderboardBody");
+    body.innerHTML = "";
+
+    if (!leaderboard.length) {
+        const tr = document.createElement("tr");
+        const td = document.createElement("td");
+        td.colSpan = 5;
+        td.textContent = "No scores yet. Play a round to appear here!";
+        tr.appendChild(td);
+        body.appendChild(tr);
+        return;
+    }
+
+    leaderboard.forEach((entry, index) => {
+        const tr = document.createElement("tr");
+
+        const values = [
+            index + 1,
+            entry.name,
+            "Class " + entry.classLevel,
+            entry.mode,
+            entry.score
+        ];
+
+        values.forEach(value => {
+            const td = document.createElement("td");
+            td.textContent = value;
+            tr.appendChild(td);
+        });
+
+        body.appendChild(tr);
+    });
+}
+
+/* --------------------------------------------------
+   EVENT LISTENERS
+-------------------------------------------------- */
+
+$("wordleMode").addEventListener("click", () =>
+    switchMode("wordle")
+);
+
+$("clueMode").addEventListener("click", () =>
+    switchMode("clue")
+);
+
+$("newGame").addEventListener("click", () => {
+    startRound();
+});
+
+$("continueBtn").addEventListener("click", () => {
+    startRound();
+});
+
+$("wordleForm").addEventListener("submit", submitWordleGuess);
+$("clueForm").addEventListener("submit", submitClueGuess);
+$("moreHint").addEventListener("click", showMoreHint);
+
+$("classLevel").addEventListener("change", () => {
+    // Suggest a difficulty that fits the selected class.
+    const level = Number($("classLevel").value);
+    $("difficulty").value =
+        level <= 5 ? "easy" :
+        level === 6 ? "medium" : "hard";
+
+    usedWords.clear();
+    startRound();
+});
+
+$("difficulty").addEventListener("change", () => {
+    usedWords.clear();
+    startRound();
+});
+
+$("category").addEventListener("change", () => {
+    usedWords.clear();
+    startRound();
+});
+
+$("duration").addEventListener("change", startRound);
+
+$("clearLeaderboard").addEventListener("click", () => {
+    const confirmed = confirm(
+        "Clear all saved leaderboard scores from this browser?"
+    );
+
+    if (!confirmed) return;
+
+    leaderboard = [];
+
+    try {
+        localStorage.removeItem("studentWordLeaderboard");
+    } catch (error) {
+        // Continue even if browser storage is unavailable.
+    }
+
+    renderLeaderboard();
+    $("leaderboardMessage").textContent = "Leaderboard cleared.";
+});
+
+document.addEventListener("keydown", event => {
+    if (event.ctrlKey || event.altKey || event.metaKey) return;
+    if (gameEnded || mode !== "wordle") return;
+
+    if (event.key === "Enter") {
+        if (document.activeElement !== $("wordleInput")) {
+            event.preventDefault();
+            submitWordleGuess();
+        }
+        return;
+    }
+
+    if (event.key === "Backspace") {
+        if (document.activeElement !== $("wordleInput")) {
+            event.preventDefault();
+            deleteLetter();
+        }
+        return;
+    }
+
+    if (/^[a-zA-Z]$/.test(event.key)) {
+        // Let the input field handle its own typing.
+        if (document.activeElement === $("wordleInput")) return;
+
+        pressLetter(event.key.toLowerCase());
+    }
+});
+
+/* --------------------------------------------------
+   INITIALIZE
+-------------------------------------------------- */
+
+renderLeaderboard();
+startRound();
+
+</script>
+</body>
+</html>
